@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keerthi N · Interactive Portfolio</title>
+  <meta name="description" content="Interactive portfolio of Keerthi N – AI/ML engineering student. Projects, skills, experience, education, certifications, and contact." />
+  <meta property="og:title" content="Keerthi N · AI/ML Engineer – Portfolio" />
+  <meta property="og:description" content="Projects, skills, experience, and contact." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='80'>🤖</text></svg>">
+
+  <style>
+    :root{
+      --bg:#0b1220;--panel:#121a2b;--muted:#9cb3d8;--text:#e6f0ff;--brand:#22d3ee;--accent:#60a5fa;--ring:rgba(34,211,238,.4);--shadow:0 8px 30px rgba(2,6,23,.35)
+    }
+    [data-theme="light"]{--bg:#f7fbff;--panel:#ffffff;--muted:#5b6b82;--text:#0b1220;--brand:#0ea5e9;--accent:#2563eb;--ring:rgba(14,165,233,.35);--shadow:0 10px 30px rgba(2,6,23,.08)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:radial-gradient(1200px 800px at 80% -10%, rgba(96,165,250,.15), transparent 60%),radial-gradient(800px 600px at 10% 10%, rgba(34,211,238,.12), transparent 60%),var(--bg)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1150px;margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(8px);background:linear-gradient(180deg, rgba(11,18,32,.9), rgba(11,18,32,.55));border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:12px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+    .logo-badge{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;box-shadow:var(--shadow)}
+    .logo-badge span{font-family:"Fira Code",monospace;font-weight:800;color:white}
+    nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+    nav a{padding:9px 12px;border-radius:10px;font-weight:600;color:var(--muted)}
+    nav a.active, nav a:hover{background:rgba(255,255,255,.08);color:var(--text)}
+    .actions{display:flex;align-items:center;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:var(--panel);box-shadow:var(--shadow);color:var(--text);cursor:pointer}
+    .btn:hover{transform:translateY(-1px)}
+    .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--accent));width:0;z-index:60}
+
+    /* Layout */
+    .section{padding:50px 0}
+    .section h2{font-size:28px;margin:0 0 14px}
+    .grid{display:grid;gap:18px}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+    .muted{color:var(--muted)}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:var(--muted);font-weight:600}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:48px 0}
+    .title{font-size:clamp(30px,5vw,56px);line-height:1.05;margin:12px 0 8px;font-weight:900}
+    .subtitle{font-size:clamp(16px,2.2vw,20px);color:var(--muted);max-width:70ch}
+    .avatar{aspect-ratio:1/1;object-fit:cover;border-radius:22px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.1)}
+
+    /* Skills */
+    .skill{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+    .bar{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;flex:1;margin-left:10px}
+    .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent))}
+
+    /* Projects */
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .filter{padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);cursor:pointer;font-weight:600;color:var(--muted)}
+    .filter.active{background:linear-gradient(90deg,var(--brand),var(--accent));border-color:transparent;color:#001220}
+    .project{position:relative;overflow:hidden;border-radius:16px;cursor:pointer}
+    .project img{width:100%;height:200px;object-fit:cover;border-radius:12px}
+    .project .meta{position:absolute;inset:auto 10px 10px 10px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);padding:10px;border-radius:12px}
+
+    /* Timeline */
+    .timeline{position:relative;margin:0;padding:0;list-style:none}
+    .timeline::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(var(--brand),var(--accent))}
+    .timeline li{position:relative;padding-left:40px;margin:20px 0}
+    .timeline li::before{content:"";position:absolute;left:5px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--panel);border:2px solid var(--brand)}
+
+    /* Carousel */
+    .carousel{position:relative}
+    .slides{display:flex;overflow:hidden;border-radius:16px}
+    .slide{min-width:100%;transition:transform .5s ease}
+    .dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}
+    .dot.active{background:linear-gradient(90deg,var(--brand),var(--accent))}
+
+    /* Footer */
+    footer{margin-top:50px;border-top:1px solid rgba(255,255,255,.08);padding:30px 0;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width: 950px){.hero{grid-template-columns:1fr}} 
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#top" aria-label="Homepage">
+        <div class="logo-badge" aria-hidden="true"><span>KN</span></div>
+        <span>Keerthi N</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#about" class="navlink">About</a></li>
+          <li><a href="#skills" class="navlink">Skills</a></li>
+          <li><a href="#projects" class="navlink">Projects</a></li>
+          <li><a href="#experience" class="navlink">Experience</a></li>
+          <li><a href="#education" class="navlink">Education</a></li>
+          <li><a href="#certifications" class="navlink">Certifications</a></li>
+          <li><a href="#resume" class="navlink">Resume</a></li>
+          <li><a href="#contact" class="navlink">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero" id="about" aria-labelledby="intro-title">
+      <div>
+        <span class="pill">Available for internships · Bengaluru</span>
+        <h1 id="intro-title" class="title">Hi, I'm Keerthi — <span class="kbd" id="typewriter">AI/ML Engineer</span></h1>
+        <p class="subtitle">End-to-End Innovator | AI/ML • Full-Stack • DevOps</p>
+        <div class="hero-cta">
+          <a class="btn" href="#projects">🚀 View Projects</a>
+          <a class="btn" href="keerthi%20N%20Resume%20.pdf" download>⬇️ Download Résumé (PDF)</a>
+          <a class="btn" href="mailto:keerthi20041@gmail.com?subject=Hi%20Keerthi">📧 Email</a>
+        </div>
+      </div>
+      <div>
+        <img class="avatar" src="Photo.jpeg" alt="Portrait of Keerthi N"/>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="grid grid-3">
+        <div class="card">
+          <h3>Languages</h3>
+          <div class="skill"><span>Python</span><div class="bar"><span data-level="90"></span></div></div>
+          <div class="skill"><span>HTML</span><div class="bar"><span data-level="85"></span></div></div>
+          <div class="skill"><span>CSS</span><div class="bar"><span data-level="80"></span></div></div>
+          <div class="skill"><span>JavaScript (basic)</span><div class="bar"><span data-level="60"></span></div></div>
+        </div>
+        <div class="card">
+          <h3>Libraries / Frameworks</h3>
+          <div class="skill"><span>TensorFlow</span><div class="bar"><span data-level="65"></span></div></div>
+          <div class="skill"><span>Scikit‑learn</span><div class="bar"><span data-level="80"></span></div></div>
+          <div class="skill"><span>NumPy</span><div class="bar"><span data-level="85"></span></div></div>
+          <div class="skill"><span>Pandas</span><div class="bar"><span data-level="85"></span></div></div>
+          <div class="skill"><span>OpenCV</span><div class="bar"><span data-level="70"></span></div></div>
+        </div>
+        <div class="card">
+          <h3>Tools & Platforms</h3>
+          <ul>
+            <li>LangChain, LlamaIndex, Hugging Face</li>
+            <li>Jupyter, Google Colab</li>
+            <li>Git, GitHub</li>
+            <li>Dialogflow CX</li>
+            <li>Docker (learning)</li>
+            <li>Arduino IDE</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Databases</h3>
+          <ul>
+            <li>Firebase</li>
+            <li>MySQL (basic)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Concepts</h3>
+          <ul>
+            <li>Machine Learning, NLP</li>
+            <li>IoT Systems</li>
+            <li>REST APIs</li>
+            <li>Linux CLI</li>
+            <li>DevOps basics</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Operating Systems</h3>
+          <ul>
+            <li>Linux</li>
+            <li>AWS</li>
+            <li>Windows</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects (interactive: filters + modal) -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="filters" role="tablist" aria-label="Project filters">
+        <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter" data-filter="AI" role="tab">AI/ML</button>
+        <button class="filter" data-filter="WEB" role="tab">Web</button>
+        <button class="filter" data-filter="IOT" role="tab">IoT</button>
+        <button class="filter" data-filter="MAD" role="tab">Mobile App Development</button>
+      </div>
+      <div class="grid grid-3" id="projectGrid"></div>
+      <dialog id="projectModal" class="card" style="max-width:900px;width:90%">
+        <form method="dialog"><button class="btn right" aria-label="Close">✖ Close</button></form>
+        <div id="modalContent"></div>
+      </dialog>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section" aria-labelledby="exp-title">
+      <h2 id="exp-title">Experience</h2>
+      <ul class="timeline">
+        <li>
+          <h3>AI/ML Intern · Shadow Minds Pvt Ltd</h3>
+          <div class="muted">August 2025 – Present</div>
+          <ul>
+            <li>Model training/evaluation and dataset curation for NLP use‑cases.</li>
+            <li>Integrated inference APIs into web apps; added logging & monitoring.</li>
+            <li>Built small RAG/GenAI prototypes using LangChain & vector DBs.</li>
+            <li>Helped containerize services and automate CI/CD with GitHub Actions.</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section" aria-labelledby="edu-title">
+      <h2 id="edu-title">Education</h2>
+      <div class="card">
+        <h3>B.Tech – Artificial Intelligence & Machine Learning</h3>
+        <p>Garden City University of Engineering · Bengaluru · 12/2022 – Present</p>
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications" class="section">
+      <h2>Certifications</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <ul>
+            <li><a href="Cisco(PCAP Programming Essentials in Python certificate).pdf" target="_blank">PCAP: Programming Essentials in Python</a></li>
+            <li><a href="Cisco(NDG Linux Unhatched certificate).pdf" target="_blank">NDG Linux Unhatched</a></li>
+            <li><a href="Linux(Great Learning).pdf" target="_blank">Linux Tutorial (Great Learning)</a></li>
+            <li>DevOps Tools (Pursuing)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume -->
+    <section id="resume" class="section" aria-labelledby="resume-title">
+      <h2 id="resume-title">Resume</h2>
+      <div class="card">
+        <p class="muted">Preview or download my latest résumé.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <a class="btn" href="keerthi%20N%20Resume%20.pdf" download>⬇️ Download PDF</a>
+          <button id="viewResume" class="btn" type="button">👀 Preview</button>
+        </div>
+        <dialog id="resumeModal" class="card" style="max-width:1000px;width:95%;height:80vh">
+          <form method="dialog"><button class="btn right">✖ Close</button></form>
+          <object data="keerthi%20N%20Resume%20.pdf" type="application/pdf" width="100%" height="100%">
+            <p>PDF preview failed. <a href="keerthi%20N%20Resume%20.pdf" download>Download instead</a>.</p>
+          </object>
+        </dialog>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Let's build something!</h3>
+          <p class="muted">I'm open to internships, collaborations in AI/ML, GenAI apps, and DevOps.</p>
+          <form id="contactForm" novalidate>
+            <label>
+              <span>Name</span>
+              <input name="name" placeholder="Your name" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="4" placeholder="What's on your mind?" required></textarea>
+            </label>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button class="btn" type="submit">Send</button>
+              <span id="formStatus" class="muted" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Links</h3>
+          <ul>
+            <li>GitHub: <a href="https://github.com/keerthin" target="_blank" rel="noreferrer">github.com/keerthin</a></li>
+            <li>LinkedIn: <a href="https://linkedin.com/in/keerthiin" target="_blank" rel="noreferrer">linkedin.com/in/keerthiin</a></li>
+            <li>Email: <a href="mailto:keerthi20041@gmail.com">keerthi20041@gmail.com</a></li>
+            <li>Location: Bengaluru, IN</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div>© <span id="year"></span> Keerthi N.</div>
+      <a class="btn" href="#top">↑ Back to top</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll progress bar
+    const progress = document.getElementById('progress');
+    const onScroll = () => {
+      const st = window.scrollY; const h = document.body.scrollHeight - window.innerHeight; const w = Math.min(100,(st/h)*100); progress.style.width = w+'%';
+    };
+    document.addEventListener('scroll', onScroll); onScroll();
+
+    // Scroll spy
+    const navlinks = document.querySelectorAll('.navlink');
+    const sections = [...navlinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry=>{
+        const id = '#'+entry.target.id; const link = document.querySelector('a[href="'+id+'"]');
+        if(entry.isIntersecting){ navlinks.forEach(a=>a.classList.remove('active')); link && link.classList.add('active'); }
+      });
+    },{rootMargin:'-50% 0px -50% 0px', threshold:0});
+    sections.forEach(s=>spy.observe(s));
+
+    // Typewriter
+    const roles=['AI/ML Engineer','DevOps Enthusiast','GenAI Builder','Full‑stack Dev'];
+    const typeEl=document.getElementById('typewriter'); let ri=0,ci=0,er=false; function type(){const w=roles[ri]; typeEl.textContent=w.slice(0,ci); if(!er && ci<w.length){ci++;} else if(!er && ci===w.length){er=true; setTimeout(type,900); return;} else if(er && ci>0){ci--;} else {er=false; ri=(ri+1)%roles.length;} setTimeout(type,er?40:80);} setTimeout(type,800);
+
+    // Skill bars animate
+    const bars=document.querySelectorAll('.bar span'); const barObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ e.target.style.width=e.target.dataset.level+'%'; }}),{threshold:.6}); bars.forEach(b=>barObs.observe(b));
+
+    // Projects data & interactivity
+    const projects=[
+      {id:1, title:'CSI Agent – Conversational AI for Investigative Automation', tag:'AI', img:'https://images.unsplash.com/photo-1555255707-c07966088b7b?q=80&w=1200&auto=format&fit=crop', desc:`Smart Virtual Assistant for Query Resolution. Context‑aware chatbot using Dialogflow CX + Firebase + GPT APIs. >90% response accuracy across legal, financial, and medical scenarios; improved internal automation by ~70%.`, links:{code:'#'}},
+      {id:2, title:'Mobile App – File Storage in Android & iOS (Case Study)', tag:'MAD', img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop', desc:`Analysis of sandboxed vs shared storage, secure handling of user data via internal/external storage & shared preferences. Mapped real apps like WhatsApp/Instagram.`, links:{live:'#', code:'#'}},
+      {id:3, title:'PlantNest – E‑Commerce Website', tag:'web', img:'https://images.unsplash.com/photo-1524594081293-190a2fe0baae?q=80&w=1200&auto=format&fit=crop', desc:`Responsive indoor‑plants store with cart (localStorage), checkout, order confirmation, modern login/signup, contact page, theme toggle, image slider, and payment flow.`, links:{live:'#', code:'#'}},
+      {id:4, title:'Silent Room Notifier (IoT)', tag:'iot', img:'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop', desc:`Arduino + PIR sensors with LEDs to reduce disturbances in quiet zones (~75%). Embedded C logic with push‑button control; ~95% reliability over 20+ trials; deployed in libraries/clinics.`, links:{live:'#', code:'#'}},
+    ];
+    const grid=document.getElementById('projectGrid');
+    function render(list){ grid.innerHTML=list.map(p=>`<article class="project card" data-tag="${p.tag}" tabindex="0" aria-label="${p.title}" data-id="${p.id}"><img loading="lazy" src="${p.img}" alt="${p.title}"><div class="meta"><strong>${p.title}</strong><div class="muted">${p.tag.toUpperCase()}</div></div></article>`).join('');
+      grid.querySelectorAll('.project').forEach(el=>{ el.addEventListener('click',()=>openModal(+el.dataset.id)); el.addEventListener('keypress',e=>{ if(e.key==='Enter') openModal(+el.dataset.id); }); }); }
+    render(projects);
+    const filterBtns=document.querySelectorAll('.filter');
+    filterBtns.forEach(b=>b.addEventListener('click',()=>{ filterBtns.forEach(x=>x.classList.remove('active')); b.classList.add('active'); const f=b.dataset.filter; const list=f==='all'?projects:projects.filter(p=>p.tag===f); render(list);}));
+
+    // Project modal
+    const modal=document.getElementById('projectModal'); const modalContent=document.getElementById('modalContent');
+    function openModal(id){ const p=projects.find(x=>x.id===id); if(!p) return; modalContent.innerHTML=`<h3>${p.title}</h3><img src="${p.img}" alt="${p.title}" style="border-radius:12px;max-height:360px;object-fit:cover;width:100%"/><p class="muted" style="white-space:pre-wrap">${p.desc}</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${p.links.live}">Live</a><a class="btn" href="${p.links.code}">Code</a><button class="btn" id="copyTitle">Copy Title</button></div>`; modal.showModal(); document.getElementById('copyTitle').onclick=()=>{navigator.clipboard.writeText(p.title);}; }
+
+    // Testimonials (optional demo)
+    const slides=document.createElement('div');
+
+    // Contact form (mailto fallback)
+    const form=document.getElementById('contactForm'); const statusEl=document.getElementById('formStatus');
+    form.addEventListener('submit',(e)=>{ e.preventDefault(); const data=Object.fromEntries(new FormData(form).entries()); if(!data.name||!data.email||!data.message){ statusEl.textContent='Please fill all fields.'; return; } const body=encodeURIComponent(`${data.message}\n\n— ${data.name} (${data.email})`); window.location.href=`mailto:keerthi20041@gmail.com?subject=Portfolio%20Contact&body=${body}`; statusEl.textContent='Opening your email client…'; form.reset(); });
+
+    // Resume preview
+    const resumeBtn=document.getElementById('viewResume'); const resumeModal=document.getElementById('resumeModal'); resumeBtn.addEventListener('click',()=>resumeModal.showModal());
+
+    // Footer year
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
